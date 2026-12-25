@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gift Goblin</title>
+<meta name="description" content="Build your own cozy winter village!">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gift Goblin">
+<meta property="og:description" content="Build your own cozy winter village!">
+<meta property="og:url" content="https://giftgoblin.github.io/jouer.html">
+<meta property="og:image" content="https://giftgoblin.github.io/jouer.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="jouer.png">
+<script>
+// iPhone / iPad : App Store. Android : Google Play. Ordinateur : la page avec les deux boutons.
+var IOS = "https://apps.apple.com/app/id6843744840";
+var ANDROID = "https://play.google.com/store/apps/details?id=com.goblinproduction.giftgoblin";
+function store(ua, touch) {
+  if (/android/i.test(ua) && !/windows phone/i.test(ua)) return "android";
+  if (/iphone|ipad|ipod/i.test(ua)) return "ios";
+  if (/macintosh/i.test(ua) && touch > 1) return "ios";   // les iPad récents se présentent comme un Mac
+  return "";
+}
+var S = store(navigator.userAgent, navigator.maxTouchPoints || 0);
+if (S) {
+  document.documentElement.className = "go " + S;
+  location.replace(S === "ios" ? IOS : ANDROID);
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px 18px; background: #fff6e0; color: #5b2a1a; font: 18px/1.5 "Nunito", "Segoe UI", Arial, sans-serif; }
+  main { width: 100%; max-width: 420px; text-align: center; background: #fffdf6; border: 3px solid #f0cf6a; border-radius: 24px; padding: 30px 24px; box-shadow: 0 5px 0 rgba(91,42,26,.14); }
+  img { width: 128px; height: 128px; border-radius: 28px; display: block; margin: 0 auto 14px; }
+  h1 { margin: 0; font-size: 32px; color: #8e1620; }
+  p { margin: 6px 0 22px; }
+  a { display: block; margin-top: 12px; padding: 15px 18px; border-radius: 16px; background: #2f7d3b; color: #fff; font-weight: 800; font-size: 20px; text-decoration: none; box-shadow: 0 4px 0 #1d5427; }
+  a:active { transform: translateY(3px); box-shadow: 0 1px 0 #1d5427; }
+  /* téléphone : le store s'ouvre tout seul ; le bouton ne paraît que si l'application l'a empêché */
+  .go main { animation: show .3s 1.5s both; }
+  .ios #android, .android #ios { display: none; }
+  @keyframes show { from { opacity: 0; visibility: hidden; } to { opacity: 1; visibility: visible; } }
+</style>
+</head>
+<body>
+<main>
+<img src="jouer.png" alt="">
+<h1>Gift Goblin</h1>
+<p id="t">Build your own cozy winter village!</p>
+<a id="ios" href="https://apps.apple.com/app/id6843744840">App Store</a>
+<a id="android" href="https://play.google.com/store/apps/details?id=com.goblinproduction.giftgoblin">Google Play</a>
+</main>
+<script>
+var T = {
+  fr: ["Construis ton village d'hiver !", "Télécharger"],
+  en: ["Build your own cozy winter village!", "Download"],
+  es: ["¡Construye tu aldea de invierno!", "Descargar"],
+  pt: ["Construa sua vila de inverno!", "Baixar"]
+};
+var L = (navigator.language || "en").slice(0, 2).toLowerCase();
+if (!T[L]) L = "en";
+document.documentElement.lang = L;
+document.getElementById("t").textContent = T[L][0];
+if (S) document.getElementById(S).textContent = T[L][1];
+</script>
+</body>
+</html>
